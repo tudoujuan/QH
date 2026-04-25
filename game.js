@@ -285,13 +285,13 @@ class Game {
     
     startGame() {
         this.againstAI = false;
-        document.getElementById('p2SelectText').textContent = '玩家2';
+        document.getElementById('p2SelectTitle').textContent = '玩家2';
         this.showScreen('selectScreen');
     }
     
     startGameWithAI() {
         this.againstAI = true;
-        document.getElementById('p2SelectText').textContent = 'AI';
+        document.getElementById('p2SelectTitle').textContent = 'AI';
         this.showScreen('selectScreen');
     }
     
@@ -2367,5 +2367,23 @@ class Particle {
 let game;
 
 window.onload = function() {
-    game = new Game();
+    try {
+        console.log('游戏初始化中...');
+        
+        const canvas = document.getElementById('gameCanvas');
+        if (!canvas) {
+            throw new Error('无法找到 gameCanvas 元素');
+        }
+        
+        const startScreen = document.getElementById('startScreen');
+        if (!startScreen) {
+            throw new Error('无法找到 startScreen 元素');
+        }
+        
+        game = new Game();
+        console.log('游戏初始化成功！');
+    } catch (error) {
+        console.error('游戏初始化失败:', error);
+        alert('游戏初始化失败: ' + error.message + '\n\n请刷新页面重试。');
+    }
 };
